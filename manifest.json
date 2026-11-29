@@ -1,0 +1,43 @@
+{
+  "name": "Golem World",
+  "short_name": "Golem World",
+  "description": "Estude Torá, Mishná, Talmud e Midrash com seu companheiro de estudos. Grátis, offline, sem anúncios.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#1a1620",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231a1620'/><path d='M50 20c15 0 25 12 25 28s-10 28-25 28S25 58 25 42 35 20 50 20z' fill='%23c9a84c'/><circle cx='50' cy='42' r='8' fill='%231a1620'/></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "games"],
+  "shortcuts": [
+    {
+      "name": "Jogar Agora",
+      "short_name": "Jogar",
+      "description": "Abrir no Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.chavrutachats.golemworld",
+      "icons": [{ "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231a1620'/><path d='M50 20c15 0 25 12 25 28s-10 28-25 28S25 58 25 42 35 20 50 20z' fill='%23c9a84c'/><circle cx='50' cy='42' r='8' fill='%231a1620'/></svg>", "sizes": "192x192" }]
+    },
+    {
+      "name": "Teste Fechado",
+      "short_name": "Teste",
+      "description": "Inscrever-se para teste antecipado",
+      "url": "/#inscricao",
+      "icons": [{ "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231a1620'/><path d='M50 20c15 0 25 12 25 28s-10 28-25 28S25 58 25 42 35 20 50 20z' fill='%23c9a84c'/><circle cx='50' cy='42' r='8' fill='%231a1620'/></svg>", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": true,
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.chavrutachats.golemworld",
+      "id": "com.chavrutachats.golemworld"
+    }
+  ]
+}

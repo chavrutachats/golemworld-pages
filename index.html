@@ -393,6 +393,96 @@
               </div>
             </div>
           </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Como funciona a jornada 3D (mapa do Golem World)?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>A jornada é um <strong>mapa 3D com 5 mundos</strong> (Bereshit, Shemot, Vayikra, Bamidbar, Devarim) e <strong>54 parashiot</strong> — uma por porção semanal da Torá. Cada parashá tem <strong>7 trilhas</strong> de estudo (Torá, Mishná, Talmud, Midrash, Comentaristas, Cabalá, Mitzvot) com perguntas progressivas. Ao completar uma trilha, você avança no mapa, desbloqueia ilustrações e ganha recompensas. A dificuldade se adapta ao seu desempenho.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">O que é o sevivon 3D e como ele escolhe as categorias?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>O <strong>sevivon 3D</strong> é uma roleta física (com física realista) que gira e cai em uma das 8 faces: 6 categorias de estudo (Torá, Neviim/Ketuvim, Mishná, Talmud, Halachá, Midrash/Agadá), <strong>Coroa</strong> (pergunta surpresa de qualquer categoria, vale mais pontos) e <strong>Prêmio</strong> (pergunta fácil de tema surpresa, dá bônus). A rotação usa <code>RigidBody3D</code> com torque aleatório — é sorte real, não pré-determinado.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Como funciona o sistema de barro, cinza e Shamir no puzzle?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>No Puzzle do Choshen (match-3 com 1000 fases): <strong>Barro</strong> cobre pedras e impede combinações — some ao fazer match adjacente. Se não for limpo, <strong>vira cinza</strong> (mais resistente, precisa de 2 matches). O <strong>Shamir</strong> é um item especial que limpa uma linha/coluna inteira de barro/cinza de uma vez. Use estratégia: combine perto do barro, guarde Shamirs para momentos difíceis.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Posso personalizar meu companheiro (Golem)?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Sim! A <strong>Loja do Companheiro</strong> tem 3 <strong>materiais</strong> (Barro — base, Pedra — +10% vida, Cristal — +15% moedas) e 3 <strong>kippot</strong> (Clássica, Bordada, Jerusalém). Tudo é <strong>conquistável jogando</strong> — moedas e shekels vêm de responder perguntas, completar fases da jornada e puzzles. Não há compras com dinheiro real.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Quantas perguntas existem no jogo?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p><strong>12.579 perguntas</strong> no banco geral (6 categorias do sevivon × 3 idiomas) + <strong>3.846 perguntas</strong> da jornada Golem World (7 trilhas × 54 parashiot). Todas verificadas contra o trecho exato do Sefaria, com política de Nomes Divinos (Tetragrama = ה׳). Perguntas curadas à mão: 72.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">O progresso salva se eu trocar de celular?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>No <strong>modo offline (convidado)</strong>: o progresso fica só no aparelho (<code>user://offline.json</code>). Trocar de celular = recomeçar. No <strong>modo com conta</strong> (login Google/email): progresso sincroniza com a API (nuvem). Você pode jogar offline e sincronizar quando tiver internet. Recomendamos criar conta para não perder progresso.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">O jogo vai sair para iOS?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Sim. O build <strong>iOS está planejado</strong> (Godot 4.7 exporta para iOS). Por enquanto o foco é Android (teste fechado) e Web (PWA). O iOS entrará após o lançamento no Android. A versão web já roda no Safari do iPhone (adicione à tela de início para experiência app-like).</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">As perguntas são baseadas em fontes confiáveis?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Sim. <strong>Fontes</strong>: <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a> (domínio público, CC-BY, CC-BY-SA). <strong>Processo</strong>: LLM gera pergunta baseada no trecho exato → validação automática anti-cola (resposta não aparece no trecho) → revisão humana no painel <code>/admin</code> por contas de revisor → aprovação. <strong>Licença</strong>: apenas textos com licença permissiva. Nomes Divinos: Tetragrama nunca por extenso.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Como funciona a economia do jogo (moedas e shekels)?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p><strong>Moedas</strong>: ganhas respondendo perguntas (acertos), completando fases da jornada e puzzles. Usadas na Loja do Companheiro (materiais, kippot). <strong>Shekels</strong>: moeda premium, ganha em marcos importantes (completar mundo, 1000 fases puzzle, streak de acertos). Também na loja. <strong>Offline = só moedas</strong>; shekels precisam de sincronização com a API. Sem compras com dinheiro real.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">O que é a Chavruta Chats?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p><strong>Chavruta Chats</strong> é a iniciativa por trás do Golem World — projeto educacional e cultural judaico sem fins lucrativos. <em>Chavruta</em> (חברותא) = estudo em dupla, método tradicional: dois parceiros leem, questionam, debatem e aprofundam o texto juntos. Não é "aprender sozinho" — é <em>aprender com o outro</em>. O Golem World digitaliza essa experiência com tecnologia moderna, fiel às fontes (Sefaria).</p>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>

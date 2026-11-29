@@ -1,0 +1,7 @@
+# Golem World — robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://golemworld.org/sitemap.xml
+
+Crawl-delay: 10
