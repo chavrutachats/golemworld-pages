@@ -40,10 +40,6 @@
       </nav>
 
       <div class="header-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.chavrutachats.golemworld" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Baixar no Google Play">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.54 5.32a.78.78 0 0 1 1.06-.16 42.33 42.33 0 0 1 4.04.25.75.75 0 0 1 .61.65.76.76 0 0 1-.24.58 33.7 33.7 0 0 0-2.19.97.75.75 0 0 0-.5.5.75.75 0 0 1-1.06.1 25.18 25.18 0 0 1-1.58-.36.75.75 0 0 1-.37-.64v-.43a.75.75 0 0 1 .75-.75zm-4.94 13.52a.75.75 0 0 1-.61-.65.76.76 0 0 1 .24-.58 33.7 33.7 0 0 0 2.19-.97.75.75 0 0 0 .5-.5.75.75 0 0 1 1.06-.1 25.18 25.18 0 0 1 1.58.36.75.75 0 0 1 .37.64v.43a.75.75 0 0 1-.75.75zM18.4 20.1a.75.75 0 0 1-.59-.21 3.5 3.5 0 0 1-.92-.76.75.75 0 1 1 .88-1.09 2 2 0 0 0 .67.38c.18 0 .35-.04.51-.1a.75.75 0 1 1 .71.98c-.28.1-.57.16-.87.16-.45 0-.87-.11-1.25-.3a.75.75 0 0 1-.09-1.33zM5.6 20.1a.75.75 0 0 1 .59-.21 3.5 3.5 0 0 1 .92-.76.75.75 0 1 1-.88-1.09 2 2 0 0 0-.67.38c-.18 0-.35-.04-.51-.1a.75.75 0 1 1-.71.98c.28.1.57.16.87.16.45 0 .87-.11 1.25-.3a.75.75 0 0 1 .09-1.33z"/></svg>
-          Jogar Agora
-        </a>
         <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav" hidden>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -307,7 +303,7 @@
             <summary class="faq-summary">Preciso de internet para jogar?</summary>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p><strong>Não.</strong> O modo offline é o padrão. Todas as 12.579+ perguntas, progresso, música e assets ficam no seu aparelho. Internet só para multiplayer online (futuro), ranking global, login social (Google/Apple) e sincronização de conta entre dispositivos.</p>
+                <p><strong>Não.</strong> O jogo é <strong>offline-first</strong>: todas as perguntas, progresso, música e assets ficam no seu aparelho. Não existe modo online geral — a única função que usa rede é o jogo pelo <strong>Wi-Fi local (LAN)</strong>, entre dois aparelhos na mesma rede.</p>
               </div>
             </div>
           </details>
@@ -331,10 +327,10 @@
           </details>
 
           <details class="faq-item">
-            <summary class="faq-summary">Como funciona o multiplayer com amigo?</summary>
+            <summary class="faq-summary">Como funciona o jogo pelo Wi-Fi (LAN)?</summary>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p>Duas formas: <strong>LAN (Wi-Fi local)</strong> — cria uma partida, gera um código de 6 letras, o amigo entra com o código. Funciona sem internet, só Wi-Fi local. <strong>Online (futuro)</strong> — matchmaking aleatório ou convite por link. Ambas usam o mesmo motor de jogo (sevivon 3D, perguntas sincronizadas).</p>
+                <p><strong>Wi-Fi local apenas.</strong> Um aparelho cria a partida e gera um código de 6 letras; o outro entra com o mesmo código na mesma rede Wi-Fi. Funciona sem internet. O golem anuncia na rede (UDP 47820) e as jogadas viajam por TCP 47821-47824. No Windows, pode ser preciso liberar a porta 3000 no firewall.</p>
               </div>
             </div>
           </details>
@@ -344,6 +340,60 @@
             <div class="faq-answer">
               <div class="faq-answer-inner">
                 <p>Vá em <a href="suporte.html">Suporte</a> → <strong>Solicitar Exclusão de Dados</strong>. Preencha o formulário com o e-mail da conta. Processamos em até 30 dias (LGPD/GDPR). No modo offline (convidado), basta desinstalar o app — nenhum dado sai do aparelho.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">O que é o Golem World?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>É um jogo educacional judaico da <strong>Chavruta Chats</strong>. Você estuda Torá, Mishná, Talmud, Midrash, Halachá e mais, com o sevivon como roleta de categorias. São milhares de perguntas baseadas no <a href="https://sefaria.org" target="_blank" rel="noopener">Sefaria</a>, verificadas contra o trecho citado.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Quais são as categorias do sevivon?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>O sevivon tem 6 categorias de estudo: <strong>Torá, Profetas e Escritos, Mishná, Talmud, Halachá e Midrash e Agadá</strong>. Além delas, tem a <strong>Coroa</strong> (pergunta surpresa) e o <strong>Prêmio</strong> (pergunta fácil de tema surpresa).</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">O que são as Pedras do Choshen?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>É o modo match-3 estratégico do jogo, com <strong>1000 fases</strong>. Você combina as 12 pedras do Choshen, lida com barro que cresce e vira cinza, usa o item Shamir para limpar linhas e cumpre objetivos (fazer combinações, explodir, criar cascatas).</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">O jogo tem anúncios ou compras?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p><strong>Não tem anúncios.</strong> Os anúncios foram removidos (Fase 44). O jogo é gratuito. A loja do companheiro (kippot, materiais, acessórios) é apenas cosmética e tudo é conquistável jogando — moedas e shekels são ganhos respondendo perguntas e completando fases.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Em quais idiomas o jogo está disponível?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p><strong>Português, Inglês e Hebraico</strong> — com suporte completo a RTL (da direita para a esquerda) no hebraico. A interface espelha automaticamente e perguntas, explicações e textos da Torá aparecem nos três idiomas.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Como participo do teste fechado?</summary>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Inscreva seu e-mail da conta Google Play no formulário desta página. Somente quem se cadastrar por e-mail receberá o convite antecipado para testar o Golem World antes do lançamento público. Não existe "jogar agora" sem cadastro — o acesso é pelo teste fechado por e-mail.</p>
               </div>
             </div>
           </details>
