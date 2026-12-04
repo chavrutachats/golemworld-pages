@@ -684,3 +684,6 @@ img { max-width: 100%; height: auto; display: block; border-radius: var(--radius
   a { text-decoration: underline; color: black !important; }
   .section { page-break-inside: avoid; }
 }
+/* Logo de Chanucá: redonda, com as cores dela (o rodapé pinta o desenho de branco) */
+img.logo-chanuca { aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 50%; filter: none; }
+img.header-logo.logo-chanuca { width: 52px; }

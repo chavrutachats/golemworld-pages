@@ -574,3 +574,20 @@ style.textContent = `
 }
 `;
 document.head.appendChild(style);
+
+// ============================================================
+// Logo de Chanucá — só nos 8 dias de 5787; depois a de sempre volta sozinha
+// ============================================================
+(function() {
+  'use strict';
+  // Da véspera (4/12/2026) ao fim do 8º dia (12/12/2026), no horário de quem visita.
+  const now = new Date();
+  if (now < new Date(2026, 11, 4) || now >= new Date(2026, 11, 12, 19)) return;
+  document.querySelectorAll('svg.header-logo, svg.footer-logo').forEach(old => {
+    const img = document.createElement('img');
+    img.src = 'logo-chanuca.webp';
+    img.alt = '';
+    img.className = old.getAttribute('class') + ' logo-chanuca';
+    old.replaceWith(img);
+  });
+})();
