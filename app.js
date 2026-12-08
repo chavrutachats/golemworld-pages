@@ -576,13 +576,23 @@ style.textContent = `
 document.head.appendChild(style);
 
 // ============================================================
-// Logo de Chanucá — só nos 8 dias de 5787; depois a de sempre volta sozinha
+// Logo de Chanucá — todo ano, nos 8 dias; depois a de sempre volta sozinha
 // ============================================================
 (function() {
   'use strict';
-  // Da véspera (4/12/2026) ao fim do 8º dia (12/12/2026), no horário de quem visita.
-  const now = new Date();
-  if (now < new Date(2026, 11, 4) || now >= new Date(2026, 11, 12, 19)) return;
+  // Vésperas (a mesma tabela de apps/godot/scripts/lib/hanukkah.gd, até 2045).
+  const EVE = [
+    '2025-12-14', '2026-12-04', '2027-12-24', '2028-12-12', '2029-12-01', '2030-12-20', '2031-12-09',
+    '2032-11-27', '2033-12-16', '2034-12-06', '2035-12-25', '2036-12-13', '2037-12-02', '2038-12-21',
+    '2039-12-11', '2040-11-29', '2041-12-17', '2042-12-07', '2043-12-26', '2044-12-14', '2045-12-03',
+  ];
+  // Das 17h da véspera às 17h do 8º dia, no relógio de quem visita (como no jogo).
+  const now = Date.now();
+  const chanuca = EVE.some(eve => {
+    const [y, m, d] = eve.split('-').map(Number);
+    return now >= new Date(y, m - 1, d, 17).getTime() && now < new Date(y, m - 1, d + 8, 17).getTime();
+  });
+  if (!chanuca) return;
   document.querySelectorAll('svg.header-logo, svg.footer-logo').forEach(old => {
     const img = document.createElement('img');
     img.src = 'logo-chanuca.webp';
