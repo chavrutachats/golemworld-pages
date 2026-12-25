@@ -289,8 +289,7 @@
             }
 
             if (formId === 'beta-form') {
-              showFormMessage(formId, '✓ Inscrição confirmada! Em breve enviaremos o link de acesso antecipado no Google Play.', true);
-              Toast.success('Inscrição no teste fechado confirmada! Verifique seu e-mail.');
+              showFormMessage(formId, '✓ Seu app de e-mail abriu com a inscrição pronta. Toque em Enviar para concluir.', true);
             } else if (formId === 'deletion-form') {
               const protocol = Utils.generateProtocol();
               document.getElementById('deletion-modal-email').textContent = emailValidation.email;
@@ -517,7 +516,9 @@
       emailId: 'beta-email',
       privacyId: 'beta-privacy',
       onSubmit: async (data) => {
-        await new Promise(r => setTimeout(r, 1200));
+        // shortcut: abre o e-mail da pessoa em vez de gravar num servidor; trocar por um formulário real quando houver
+        const body = `Quero testar o Golem World.\nNome: ${data.name || '-'}\nE-mail da conta Google Play: ${data.email}`;
+        window.location.href = 'mailto:chavrutachats@gmail.com?subject=' + encodeURIComponent('Teste fechado Golem World') + '&body=' + encodeURIComponent(body);
       }
     });
 
