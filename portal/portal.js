@@ -77,14 +77,23 @@ function cal(){
 }
 function usa(l,msg){lugar=l;guarda('cc-lugar',l);$('msg').textContent=msg||'';cal()}
 
+const tzLocal=Intl.DateTimeFormat().resolvedOptions().timeZone;
+const pertoDe=(la,lo)=>{const c=CIDADES.reduce((a,c)=>Math.hypot(c[1]-la,c[2]-lo)<Math.hypot(a[1]-la,a[2]-lo)?c:a);return Math.hypot(c[1]-la,c[2]-lo)>.5?null:c[0]};
+async function pelaInternet(motivo){ // sem GPS (permissão negada, app que não libera, sinal fraco): local aproximado pelo endereço de internet
+ $('msg').textContent=motivo+' Usando a localização aproximada da sua conexão…';
+ try{
+  const r=await fetch('https://get.geojs.io/v1/ip/geo.json'),g=await r.json(),la=+g.latitude,lo=+g.longitude;
+  if(!isFinite(la)||!isFinite(lo))throw 0;
+  usa({nome:g.city||pertoDe(la,lo)||'sua região',lat:la,lon:lo,tz:g.timezone||tzLocal},'Localização aproximada pela sua conexão. Se não for a sua cidade, digite-a abaixo.');
+ }catch(e){$('msg').textContent=motivo+' Digite a cidade ou o endereço abaixo.'}
+}
 $('gps').onclick=()=>{
- if(!navigator.geolocation){$('msg').textContent='Este navegador não lê a localização. Digite a cidade.';return}
- $('msg').textContent='Lendo a sua localização…';
+ if(!window.isSecureContext||!navigator.geolocation)return pelaInternet('Este navegador não libera o GPS.');
+ $('msg').textContent='Lendo a sua localização… Se o navegador perguntar, toque em Permitir.';
  navigator.geolocation.getCurrentPosition(p=>{
-  const {latitude:la,longitude:lo}=p.coords;
-  const perto=CIDADES.reduce((a,c)=>Math.hypot(c[1]-la,c[2]-lo)<Math.hypot(a[1]-la,a[2]-lo)?c:a);
-  usa({nome:Math.hypot(perto[1]-la,perto[2]-lo)>.5?'sua localização':'perto de '+perto[0],lat:la,lon:lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone},'Horários calculados para onde você está.');
- },e=>{$('msg').textContent=e.code===1?'A localização não foi liberada. Digite a cidade ou o endereço.':'Não deu para ler a localização. Digite a cidade ou o endereço.'},{timeout:12000,maximumAge:6e5});
+  const {latitude:la,longitude:lo}=p.coords,n=pertoDe(la,lo);
+  usa({nome:n?'perto de '+n:'sua localização',lat:la,lon:lo,tz:tzLocal},'Horários calculados para onde você está.');
+ },e=>pelaInternet(e.code===1?'O acesso à localização está bloqueado neste navegador.':'O GPS não respondeu.'),{enableHighAccuracy:false,timeout:15000,maximumAge:36e5});
 };
 
 $('busca-local').onsubmit=async e=>{
