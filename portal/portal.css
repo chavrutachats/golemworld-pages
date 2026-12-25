@@ -106,3 +106,4 @@ footer{background:var(--night);color:#cfc8da;padding:2.5rem var(--side);font-siz
  .texto .work{padding-left:1rem}
 }
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--soft)}.stack td:empty{display:none}}
+.texto .work.post{font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.6}.post p{margin:0 0 1em;max-width:70ch}.post pre{white-space:pre-wrap;font-size:.9rem}

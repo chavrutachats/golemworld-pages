@@ -135,4 +135,12 @@ $('cat').innerHTML=['Todas',...new Set(NEGOCIOS.map(n=>n[1]))].map(c=>`<option>$
 const neg=()=>{const c=$('cat').value;$('neg').innerHTML=NEGOCIOS.filter(n=>c==='Todas'||n[1]===c).map(n=>`<tr><td><b>${esc(n[0])}</b><div class="soft">${esc(n[3])}</div></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td><td>A conferir</td></tr>`).join('')};
 $('cat').onchange=neg;neg();
 $('canais').innerHTML=CANAIS.map(([t,r,u,d])=>`<li><a href="${esc(u)}">${esc(t)}</a><p class="soft">${esc(d)}</p></li>`).join('');
+
+// Texto do dia: gravado pelo robô (.github/workflows/texto-diario.yml); sem arquivo, fica o aviso.
+fetch('textos/ultimo.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>{
+ if(!t||!t.texto)return;
+ const link=f=>/^https:\/\//.test(f.url)?`<li><a href="${esc(f.url)}" rel="noopener">${esc(f.titulo||f.url)}</a></li>`:'';
+ const w=$('post');w.classList.add('post');
+ w.innerHTML=`<p class="soft">${esc(t.dataHebraica||'')}${t.parasha?' · '+esc(t.parasha):''}</p>${t.texto.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}${t.fontes?.length?`<details><summary>Fontes</summary><ul>${t.fontes.map(link).join('')}</ul></details>`:''}${t.promptImagem?`<details><summary>Prompt da imagem</summary><pre>${esc(t.promptImagem)}</pre></details>`:''}`;
+}).catch(()=>{});
 }
