@@ -60,13 +60,11 @@ function cal(){
  const havDo=hdt=>havs.find(h=>h.getDate().isSameDate(hdt));
  const par=ev.find(e=>e.getFlags()&F.PARSHA_HASHAVUA&&!(havDo(e.getDate())?.eventTime<now)); // a parashá muda só depois da Havdalá
  const alvo=dentro?hav.eventTime:vela.eventTime;
- $('estado').textContent=dentro?'Shabat Shalom. Havdalá às':'Acendimento das velas';
+ $('estado').textContent=dentro?'Shabat Shalom. Havdalá às':'Velas de Shabat às';
  $('hora').textContent=hora(alvo);
  $('quando').textContent=`${dia(alvo)}, ${falta(alvo-now)}. ${lugar.nome}`;
  $('linha').innerHTML=(par?`<span>${esc(nome(par))}</span>`:'')+(!dentro&&hav?`<span>Havdalá <b>${hora(hav.eventTime)}</b></span>`:'')+`<span>Pôr do sol hoje <b>${hora(pds)}</b></span>`;
- const escuro=noite||now<nascer,r=Math.min(1,Math.max(0,1-(pds-now)/216e5)); // sol desce nas 6 h antes do pôr do sol
- $('sol').style.top=(escuro?115:20+r*58)+'%';
- document.querySelector('.ceu').classList.toggle('noite',escuro);
+ document.querySelector('.ts-manifest').classList.toggle('noite',noite||now<nascer);
  $('nomeLocal').textContent=lugar.nome;
  $('trilho').innerHTML=velas.slice(0,10).map(v=>{const dd=v.getDate(),h=fim(v.eventTime),yt=dd.getDay()!==5,
   p=ev.find(e=>e.getFlags()&F.PARSHA_HASHAVUA&&dd.deltaDays(e.getDate())===-1),
@@ -125,7 +123,7 @@ $('teste').onsubmit=e=>{
 
 $('rec').innerHTML=RECEITAS.map(([t,d,ing,pas])=>`<div><h3>${esc(t)}</h3><p class="soft">${esc(d)}</p><details><summary>Ingredientes</summary><ul>${ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details><details><summary>Modo de preparo</summary><ol>${pas.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></details></div>`).join('');
 $('cat').innerHTML=['Todas',...new Set(NEGOCIOS.map(n=>n[1]))].map(c=>`<option>${esc(c)}</option>`).join('');
-const neg=()=>{const c=$('cat').value;$('neg').innerHTML=NEGOCIOS.filter(n=>c==='Todas'||n[1]===c).map(n=>`<tr><td><b>${esc(n[0])}</b><div class="soft nota">${esc(n[3])}</div></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td><td><span class="tag">a conferir</span></td></tr>`).join('')};
+const neg=()=>{const c=$('cat').value;$('neg').innerHTML=NEGOCIOS.filter(n=>c==='Todas'||n[1]===c).map(n=>`<tr><td><b>${esc(n[0])}</b><div class="soft">${esc(n[3])}</div></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td><td>A conferir</td></tr>`).join('')};
 $('cat').onchange=neg;neg();
-$('canais').innerHTML=CANAIS.map(([t,r,u,d])=>`<li><a href="${esc(u)}">${esc(t)}</a><div class="soft">${esc(d)}</div></li>`).join('');
+$('canais').innerHTML=CANAIS.map(([t,r,u,d])=>`<li><a href="${esc(u)}">${esc(t)}</a><p class="soft">${esc(d)}</p></li>`).join('');
 }

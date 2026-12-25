@@ -7,121 +7,128 @@
 <title>Chavruta Chats, portal judaico</title>
 <meta name="description" content="Horário das velas de Shabat pela sua localização, calendário judaico, vídeos, jogos, receitas e comércio judaico no Brasil.">
 <link rel="canonical" href="https://golemworld.org/portal/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="opening.css">
+<link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="portal.css">
-
+<script src="menu.js" defer></script>
 </head>
 <body>
-<div class="top"><div class="w">
- <a class="logo" href="#shabat"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#c9a84c"/><path d="M50 20c15 0 25 12 25 28s-10 28-25 28S25 58 25 42 35 20 50 20z" fill="#1a1620"/><circle cx="50" cy="42" r="8" fill="#c9a84c"/></svg>Chavruta Chats <small lang="he" dir="rtl">חַבְרוּתָא</small></a>
- <nav><a href="#shabat">Shabat</a><a href="#datas">Datas</a><a href="#texto">Texto do dia</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#receitas">Receitas</a><a href="#comercio">Comércio</a><a href="#recomendados">Recomendados</a></nav>
-</div></div>
 
-<div class="ceu" id="shabat">
- <div class="sol" id="sol"></div>
- <svg class="estrelas" aria-hidden="true" viewBox="0 0 100 40" preserveAspectRatio="none"><g fill="#fff">
-  <circle cx="8" cy="6" r=".25"/><circle cx="18" cy="14" r=".18"/><circle cx="31" cy="5" r=".22"/><circle cx="44" cy="11" r=".2"/><circle cx="57" cy="4" r=".28"/><circle cx="66" cy="13" r=".18"/><circle cx="78" cy="7" r=".24"/><circle cx="90" cy="12" r=".2"/><circle cx="95" cy="4" r=".18"/><circle cx="25" cy="22" r=".16"/><circle cx="72" cy="22" r=".16"/></g></svg>
- <div class="w">
-  <div>
-   <p class="estado" id="estado">Acendimento das velas de Shabat</p>
-   <p class="hora" id="hora">--:--</p>
-   <p class="quando" id="quando">Calculando para a sua cidade…</p>
-   <div class="linha" id="linha"></div>
-  </div>
-  <div class="local">
-   <h3>Onde você vai acender?</h3>
-   <button class="go" id="gps">Usar minha localização</button>
-   <form id="busca-local">
-    <label for="lugar" class="sr">Cidade ou endereço</label>
-    <input id="lugar" list="cidades" placeholder="Ou digite a cidade ou o endereço" autocomplete="address-level2">
-    <button>Buscar</button>
-   </form>
-   <datalist id="cidades"></datalist>
-   <label for="min">Minutos antes do pôr do sol, conforme a sua comunidade</label>
-   <select id="min"><option value="18">18 minutos, o mais comum</option><option value="20">20 minutos</option><option value="22">22 minutos</option><option value="30">30 minutos</option><option value="40">40 minutos, costume de Jerusalém</option></select>
-   <p class="msg" id="msg" role="status"></p>
-  </div>
+<section class="ts-manifest" id="shabat">
+ <nav class="menu" data-ts-menu>
+  <a href="#shabat" rel="home">Chavruta Chats</a>
+  <a href="#datas">Calendário</a>
+  <a href="#texto">Texto do dia</a>
+  <a href="#videos">Vídeos</a>
+  <a href="#jogos">Jogos</a>
+  <a href="#receitas">Receitas</a>
+  <a href="#comercio">Comércio</a>
+  <a href="#recomendados" data-ts-keep>Canais</a>
+ </nav>
+ <h1 class="title"><span id="estado">Velas de Shabat às</span><span id="hora">--:--</span></h1>
+ <div class="context">
+  <p id="quando">Calculando para a sua cidade…</p>
+  <p id="linha" class="linha"></p>
+ </div>
+ <div class="action">
+  <button class="ts-button" id="gps" type="button">Usar minha localização</button>
+  <form id="busca-local" class="cidade">
+   <label for="lugar">Ou digite a cidade ou o endereço</label>
+   <span class="campo"><input id="lugar" list="cidades" autocomplete="address-level2" placeholder="Ex.: Curitiba ou Rua Correia de Melo, São Paulo"><button type="submit">Buscar</button></span>
+  </form>
+  <datalist id="cidades"></datalist>
+  <label for="min">Minutos antes do pôr do sol</label>
+  <select id="min"><option value="18">18, o mais comum</option><option value="20">20</option><option value="22">22</option><option value="30">30</option><option value="40">40, costume de Jerusalém</option></select>
+  <p class="msg" id="msg" role="status"></p>
  </div>
  <svg class="horizonte" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
-  <path fill="var(--paper)" d="M0 110V78h40v-18h22v18h30V48h16v-8h10v8h16v30h40V62h26v16h52V30h8V14h4v16h8v48h44V58h30v20h60V44h12v-10h20v10h12v34h70V66h24v12h46V38l14-12 14 12v40h56V56h34v22h40V50h18v28h66V64h30v14h44V42h22v36h48V60h26v18h42V54h20v24h32v32z"/>
+  <path d="M0 110V78h40v-18h22v18h30V48h16v-8h10v8h16v30h40V62h26v16h52V30h8V14h4v16h8v48h44V58h30v20h60V44h12v-10h20v10h12v34h70V66h24v12h46V38l14-12 14 12v40h56V56h34v22h40V50h18v28h66V64h30v14h44V42h22v36h48V60h26v18h42V54h20v24h32v32z"/>
  </svg>
+</section>
+
+<div class="flow">
+
+ <section class="semanas">
+  <h2 class="heading">Próximas velas em <span id="nomeLocal">São Paulo</span></h2>
+  <div class="trilho" id="trilho" tabindex="0" aria-label="Velas e Havdalá das próximas semanas"></div>
+  <p class="context">Inclui as vésperas de Yom Tov. A Havdalá é quando o sol fica 8,5° abaixo do horizonte. Na dúvida, siga o calendário da sua sinagoga.</p>
+ </section>
+
+ <section class="hoje" id="datas">
+  <h2 class="heading">Hoje é <span id="hojeHeb">…</span></h2>
+  <p class="context" id="hojeNota"></p>
+  <ul class="datas" id="listaDatas"></ul>
+ </section>
+
+ <section class="texto" id="texto">
+  <h2 class="heading">Texto do dia</h2>
+  <div class="work">
+   <p>A parashá da semana, uma data da história judaica e o que está acontecendo no Brasil e no mundo, num texto curto com imagem.</p>
+   <p class="soft">O primeiro texto sai em breve. Cada um passa pela revisão do Chavruta Chats antes de aparecer aqui.</p>
+  </div>
+ </section>
+
+ <section class="videos" id="videos">
+  <h2 class="heading">Vídeos do canal</h2>
+  <form class="busca" id="fv"><label for="bv">Buscar por tema</label><input id="bv" type="search" placeholder="Shabat, kashrut, Rambam…"></form>
+  <div class="vids" id="vids"></div>
+  <p class="action"><button id="maisV" type="button">Mostrar mais vídeos</button><a href="https://www.youtube.com/@chavrutachats">Ver o canal no YouTube</a></p>
+ </section>
+
+ <section class="jogos" id="jogos">
+  <div class="golem">
+   <p class="heb" lang="he" aria-hidden="true">אמת</p>
+   <h2>Golem World</h2>
+   <p>Estude Torá, Mishná, Talmud e Midrash com o seu companheiro de estudos. Grátis, funciona sem internet e não tem anúncios.</p>
+   <a href="../">Conhecer o jogo</a>
+  </div>
+  <div class="teste">
+   <h2 class="heading">Teste os jogos antes de todo mundo</h2>
+   <p>Deixe seu e-mail e receba o convite para os testes do Golem World e dos próximos jogos do Chavruta Chats.</p>
+   <form id="teste" class="campo">
+    <label for="email" class="sr">Seu e-mail</label>
+    <input id="email" type="email" required autocomplete="email" placeholder="seu@email.com">
+    <button>Quero testar</button>
+   </form>
+   <p id="testeOk" class="soft" role="status"></p>
+  </div>
+ </section>
+
+ <section class="receitas" id="receitas">
+  <h2 class="heading">Receitas da mesa judaica</h2>
+  <div id="rec"></div>
+ </section>
+
+ <section class="comercio" id="comercio">
+  <h2 class="heading">Comércio judaico no Brasil</h2>
+  <p class="context">Só negócios judaicos, sem ligação com grupos messiânicos ou com missões de outras crenças. Cada nome é conferido antes de aparecer como confirmado.</p>
+  <p class="filtro"><label for="cat">Categoria</label> <select id="cat"></select></p>
+  <table class="stack"><thead><tr><th>Nome</th><th>Categoria</th><th>Onde</th><th>Situação</th></tr></thead><tbody id="neg"></tbody></table>
+  <details><summary>Como um negócio entra no guia</summary>
+   <ul>
+    <li>É de dono judeu ou se apresenta como negócio judaico, ou tem certificado kasher de um rabinato reconhecido.</li>
+    <li>Ou está na lista de uma instituição da comunidade, como uma federação israelita ou uma congregação.</li>
+    <li>Fica de fora quem fala em Yeshua, em "judaísmo messiânico", em missão ou em caravana evangélica, mesmo usando símbolos judaicos.</li>
+    <li>Todo nome novo entra como "a conferir" e só vira "confirmado" depois de revisado.</li>
+   </ul>
+  </details>
+  <p>Conhece um negócio judaico? Escreva para chavrutachats@gmail.com.</p>
+ </section>
+
+ <section class="canais" id="recomendados">
+  <h2 class="heading">Canais recomendados</h2>
+  <ul id="canais"></ul>
+  <p class="context">Os perfis do Instagram entram aqui depois de conferidos.</p>
+  <p class="action"><a href="#shabat">Voltar ao horário das velas</a></p>
+ </section>
+
 </div>
 
-<div class="semanas"><div class="w">
- <h2 class="h2p">Próximas semanas em <span id="nomeLocal">São Paulo</span></h2>
- <div class="trilho" id="trilho" tabindex="0" aria-label="Velas e Havdalá das próximas semanas"></div>
- <p class="soft nota">Inclui as vésperas de Yom Tov. A Havdalá é quando o sol fica 8,5° abaixo do horizonte. Na dúvida, siga o calendário da sua sinagoga.</p>
-</div></div>
-
-<section class="faixa" id="datas"><div class="w">
- <h2>Hoje é <span id="hojeHeb">…</span></h2>
- <p class="soft" id="hojeNota"></p>
- <ul class="datas" id="listaDatas"></ul>
-</div></section>
-
-<section id="texto"><div class="w dois">
- <div><h2>Texto do dia</h2><p class="soft">A parashá da semana, uma data da história judaica e o que está acontecendo no Brasil e no mundo, num texto curto com imagem.</p></div>
- <div class="pergaminho"><p><b>O primeiro texto sai em breve.</b></p><p class="soft m0">Cada texto passa pela revisão do Chavruta Chats antes de aparecer aqui.</p></div>
-</div></section>
-
-<section class="faixa" id="videos"><div class="w">
- <h2>Vídeos do canal</h2>
- <form class="row" id="fv"><label for="bv" class="sr">Buscar vídeo</label><input id="bv" type="search" placeholder="Buscar por tema: Shabat, kashrut, Rambam…"></form>
- <div class="vids" id="vids"></div>
- <p class="mt"><button id="maisV">Mostrar mais vídeos</button> <a href="https://www.youtube.com/@chavrutachats" class="ml">Ver o canal no YouTube</a></p>
-</div></section>
-
-<section id="jogos"><div class="w dois">
- <div class="golem">
-  <span class="heb" lang="he" aria-hidden="true">אמת</span>
-  <h3>Golem World</h3>
-  <p>Estude Torá, Mishná, Talmud e Midrash com o seu companheiro de estudos. Grátis, funciona sem internet e não tem anúncios.</p>
-  <a href="../">Conhecer o jogo em golemworld.org</a>
- </div>
- <div>
-  <h2>Teste os jogos antes de todo mundo</h2>
-  <p>Deixe seu e-mail e receba o convite para os testes do Golem World e dos próximos jogos do Chavruta Chats.</p>
-  <form id="teste" class="row">
-   <label for="email" class="sr">Seu e-mail</label>
-   <input id="email" type="email" required autocomplete="email" placeholder="seu@email.com">
-   <button class="go">Quero testar</button>
-  </form>
-  <p id="testeOk" class="soft nota" role="status"></p>
- </div>
-</div></section>
-
-<section class="faixa" id="receitas"><div class="w">
- <h2>Receitas da mesa judaica</h2>
- <div class="receitas" id="rec"></div>
-</div></section>
-
-<section id="comercio"><div class="w">
- <h2>Comércio judaico no Brasil</h2>
- <p>Só negócios judaicos, sem ligação com grupos messiânicos ou com missões de outras crenças. Cada nome é conferido antes de aparecer como confirmado.</p>
- <label for="cat" class="soft">Categoria </label><select id="cat"></select>
- <table class="stack"><thead><tr><th>Nome</th><th>Categoria</th><th>Onde</th><th>Situação</th></tr></thead><tbody id="neg"></tbody></table>
- <details class="mt"><summary>Como um negócio entra no guia</summary>
-  <ul>
-   <li>É de dono judeu ou se apresenta como negócio judaico, ou tem certificado kasher de um rabinato reconhecido.</li>
-   <li>Ou está na lista de uma instituição da comunidade, como uma federação israelita ou uma congregação.</li>
-   <li>Fica de fora quem fala em Yeshua, em "judaísmo messiânico", em missão ou em caravana evangélica, mesmo usando símbolos judaicos.</li>
-   <li>Todo nome novo entra como "a conferir" e só vira "confirmado" depois de revisado.</li>
-  </ul>
- </details>
- <p>Conhece um negócio judaico? Escreva para chavrutachats@gmail.com.</p>
-</div></section>
-
-<section class="faixa" id="recomendados"><div class="w">
- <h2>Canais recomendados</h2>
- <ul class="canais" id="canais"></ul>
- <p class="soft nota">Os perfis do Instagram entram aqui depois de conferidos.</p>
-</div></section>
-
-<footer><div class="w">
- Chavruta Chats · chavrutachats@gmail.com<br>
- Horários calculados no seu aparelho com a biblioteca <a href="https://github.com/hebcal/hebcal-es6">Hebcal</a>. A busca de endereços usa o <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
-</div></footer>
+<footer>
+ <p>Chavruta Chats · chavrutachats@gmail.com</p>
+ <p>Horários calculados no seu aparelho com a biblioteca <a href="https://github.com/hebcal/hebcal-es6">Hebcal</a>. A busca de endereços usa o <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Fontes Bricolage Grotesque e Familjen Grotesk sob a licença SIL Open Font.</p>
+</footer>
 
 <script src="hebcal.js"></script>
 <script src="portal.js"></script>
